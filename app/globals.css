@@ -2,7 +2,7 @@
 
 @theme {
   --color-navy: #102a43;
-  --color-royal: #2563eb;
+  --color-royal: #214f91;
   --color-warm: #fafaf7;
   --color-gold: #d6ad60;
   --color-ink: #172b4d;
@@ -22,7 +22,7 @@ body { background: var(--color-warm); color: var(--color-ink); font-family: var(
   .label { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .75rem 1.6rem; font-weight: 700; font-size: .9375rem; border-radius: 2px; transition: background-color .25s, color .25s, border-color .25s; cursor: pointer; }
   .btn-royal { background: var(--color-royal); color: white; }
-  .btn-royal:hover { background: #1d4ed8; }
+  .btn-royal:hover { background: #1b4279; }
   .btn-gold { background: var(--color-gold); color: var(--color-navy); }
   .btn-gold:hover { background: #e3c07c; }
   .btn-line { border: 1px solid currentColor; }

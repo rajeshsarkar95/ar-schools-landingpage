@@ -15,7 +15,7 @@ export default function HeroMedia() {
   return (
     <div
       ref={ref}
-      className="relative z-0 aspect-[3/2] w-full overflow-hidden bg-[#102747] lg:absolute lg:right-0 lg:top-1/2 lg:w-[58%] lg:-translate-y-1/2"
+      className="relative z-0 aspect-[3/2] max-h-[20rem] w-full overflow-hidden bg-[#102747] lg:absolute lg:right-0 lg:top-29 lg:max-h-none lg:w-[58%] xl:top-33"
     >
       <motion.div className="absolute inset-0" style={reduced ? undefined : { y }}>
         <div className={`absolute inset-0 ${styles.zoom}`}>

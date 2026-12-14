@@ -8,7 +8,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate flex flex-col overflow-hidden bg-[#102747] font-[family-name:var(--font-header-body)] text-white lg:min-h-[max(76svh,36rem)]"
+      className="relative isolate flex flex-col overflow-hidden bg-[#102747] pt-29 font-[family-name:var(--font-header-body)] text-white xl:pt-33 lg:min-h-[max(76svh,36rem,calc(48.34vw+7.25rem))] xl:min-h-[max(76svh,44rem,calc(48.34vw+8.25rem))]"
     >
       <HeroMedia />
 
@@ -16,7 +16,7 @@ export default function Hero() {
       <div aria-hidden className="pointer-events-none absolute -left-48 top-1/4 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#2B5A99]/25 blur-[120px]" />
       <div aria-hidden className="pointer-events-none absolute bottom-0 right-[6%] -z-0 hidden h-[62%] w-[26rem] rounded-t-full border border-b-0 border-[#C6A66B]/30 lg:block" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[120rem] flex-1 items-center px-4 sm:px-6 lg:px-8 lg:pb-6 lg:pt-44">
+      <div className="relative z-10 mx-auto flex w-full max-w-[120rem] flex-1 items-center px-4 sm:px-6 lg:px-8 lg:pb-6">
         <HeroContent />
         <ScrollCue />
       </div>
