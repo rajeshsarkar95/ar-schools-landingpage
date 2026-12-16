@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone, Play, Smartphone } from "lucide-react";
+import { Clock,Mail,MapPin,Phone,Play,Smartphone } from "lucide-react";
 import { site } from "@/lib/site";
 import Brand from "./Brand";
 
@@ -12,12 +12,13 @@ const usefulLinks = [
     { label: "FAQs", href: "" },
   ],
   [
-    { label: "eCare Login", href: "" },
-    { label: "Press Release", href: "" },
-    { label: "Annual Report", href: "" },
-    { label: "Enquire Now", href: "#contact" },
+    { label: "eCare Login", href: ""},
+    { label: "Press Release", href: ""},
+    { label: "Annual Report", href: ""},
+    { label: "Enquire Now", href: "#contact"},
   ],
 ];
+
 const schoolCode = "DPSPBT";
 
 const apps = [
@@ -33,11 +34,11 @@ export default function Footer(){
   const rows = [
     { icon: MapPin, label: "Campus", value: address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(map)}` },
     { icon: Phone, label: "Phone", value: phone, href: `tel:${phone.replace(/\s/g, "")}` },
-    { icon: Mail, label: "Email", value: email, href: email && `mailto:${email}` },
-    { icon: Clock, label: "Office hours", value: hours, href: "" },
+    { icon: Mail, label: "Email", value: email, href: email && `mailto:${email}`},
+    { icon: Clock, label: "Office hours", value: hours, href: ""},
   ].filter((row) => row.value);
   const socials = Object.entries(site.social).filter(([, url]) => url);
-
+  
   return (
     <footer id="contact" className="on-dark school-night-bg pt-14 text-white">
       <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.1fr_1fr_.9fr]">
@@ -53,7 +54,6 @@ export default function Footer(){
             </p>
           )}
         </div>
-
         <nav aria-label="Useful links">
           <h2 className="font-display text-xl">Useful Links</h2>
           <span aria-hidden className="mt-2 block h-1 w-8 bg-white" />
@@ -69,11 +69,10 @@ export default function Footer(){
             ))}
           </div>
         </nav>
-
         <ul className="space-y-4">
           {rows.map((r) => (
             <li key={r.label} className="flex gap-3">
-              <r.icon aria-hidden className="mt-1 h-5 w-5 shrink-0" />
+              <r.icon aria-hidden className="mt-1 h-5 w-5 shrink-0"/>
               <span>
                 {r.label === "Campus" ? <strong className="block">Campus</strong> : <span className="sr-only">{r.label}: </span>}
                 {r.href ? <a href={r.href} className="break-words underline-offset-4 hover:underline">{r.value}</a> : <span>{r.value}</span>}
@@ -81,7 +80,6 @@ export default function Footer(){
             </li>
           ))}
         </ul>
-
         <div className="flex flex-col items-center text-center">
           <h2 className="text-3xl uppercase">School Code<span className="block">{schoolCode}</span></h2>
           <p className="mt-2 text-lg font-bold">Download Mobile App Now</p>
@@ -104,7 +102,6 @@ export default function Footer(){
           </div>
         </div>
       </div>
-
       <div className="wrap mt-10">
         <iframe title={`Map showing ${site.name}`} src={`https://www.google.com/maps?q=${encodeURIComponent(map)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-80 w-full border-0" />
       </div>
