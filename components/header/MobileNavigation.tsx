@@ -68,7 +68,7 @@ export default function MobileNavigation({ active, onClose }: Props) {
         aria-label="Site menu"
         variants={{ closed: { x: "100%" }, open: { x: 0 } }}
         transition={{ duration: 0.5, ease }}
-        className="absolute inset-y-0 right-0 flex w-full max-w-[26rem] flex-col bg-navy text-white shadow-2xl"
+        className="school-night-bg absolute inset-y-0 right-0 flex w-full max-w-[26rem] flex-col text-white shadow-2xl"
       >
         <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-[#C6A66B]/30 px-5">
           <p className="text-[11px] tracking-[0.03em] text-[#E2CB9B] min-[360px]:text-[12px]">{school.tagline}</p>
@@ -155,6 +155,13 @@ export default function MobileNavigation({ active, onClose }: Props) {
         </nav>
 
         <div className="shrink-0 space-y-3 border-t border-[#C6A66B]/30 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5">
+          <a
+            href="#enquiry"
+            onClick={onClose}
+            className="flex h-12 items-center justify-center rounded-md bg-gold text-[13px] font-bold text-navy transition-colors hover:bg-[#E2CB9B]"
+          >
+            Online Registration
+          </a>
           <AdmissionButton onClick={onClose} className="!h-12 w-full" />
           {school.portal && (
             <a

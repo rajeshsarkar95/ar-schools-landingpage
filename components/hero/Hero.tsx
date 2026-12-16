@@ -8,7 +8,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate flex flex-col overflow-hidden bg-navy pt-29 font-[family-name:var(--font-header-body)] text-white xl:pt-33 lg:min-h-[max(76svh,36rem,calc(48.34vw+7.25rem))] xl:min-h-[max(76svh,44rem,calc(48.34vw+8.25rem))]"
+      className="relative isolate flex flex-col overflow-hidden bg-navy pt-[9.5rem] font-[family-name:var(--font-header-body)] text-white md:pt-[10.5rem] xl:pt-[12.5rem] lg:min-h-[max(76svh,36rem,calc(48.34vw+7.25rem))] xl:min-h-[max(76svh,44rem,calc(48.34vw+8.25rem))]"
     >
       <HeroMedia />
 

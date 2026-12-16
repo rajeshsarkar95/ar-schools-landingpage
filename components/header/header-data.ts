@@ -9,7 +9,7 @@ export type NavGroup = {
 };
 
 /* Optional values. Anything missing from lib/site is read safely. */
-const extra = site as { phone?: string; email?: string; logo?: string; portalUrl?: string };
+const extra = site as { portalUrl?: string };
 
 const existing: readonly { label: string; href: string }[] = nav;
 const used = new Set<string>();
@@ -33,9 +33,9 @@ export const school = {
   name: site.name,
   session: site.session,
   tagline: "Excellence in Education • Values for Life",
-  phone: extra.phone ?? "",
-  email: extra.email ?? "",
-  emblem: extra.logo ?? "",
+  phone: site.contact.phone,
+  email: site.contact.email,
+  emblem: site.logo,
   home,
   admissions,
   portal: extra.portalUrl ?? "",

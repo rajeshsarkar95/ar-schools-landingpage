@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: [site.images.hero.src] },
 };
-export const viewport: Viewport = { themeColor: "#102747" };
+export const viewport: Viewport = { themeColor: "#192e49" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { phone, email, address } = site.contact;

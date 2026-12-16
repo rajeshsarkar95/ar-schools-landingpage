@@ -25,7 +25,7 @@ export const site = {
   ],
 
   contact: {
-    phone: "",     // "+91 XXXXX XXXXX"
+    phone: "+91 98378 45842",
     whatsapp: "",  // digits with country code, e.g. "91XXXXXXXXXX"
     email: "",
     address: "",   // full postal address; also drives the Google map

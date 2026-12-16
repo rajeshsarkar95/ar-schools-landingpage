@@ -25,11 +25,11 @@ export default function Teachers() {
     if (!dialogRef.current?.open) dialogRef.current?.showModal();
   }
 
-  function requestClose() {
+  function requestClose(){
     if (selectedTeacher) setClosing(true);
   }
 
-  function finishClose() {
+  function finishClose(){
     if (dialogRef.current?.open) dialogRef.current.close();
     setSelectedTeacher(null);
     setClosing(false);
@@ -48,7 +48,7 @@ export default function Teachers() {
         <div className="relative mx-auto max-w-[120rem] px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#C6A66B]/55 bg-white/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7A5F28] shadow-[0_10px_30px_-24px_rgba(16,39,71,0.5)] sm:text-[11px]">
-              <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-[#C6A66B]" />
+              <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-[#C6A66B]"/>
               Our Faculty
             </p>
             <h2
@@ -97,9 +97,11 @@ export default function Teachers() {
             requestClose();
           }
         }}
+
         onClick={(event) => {
           if (event.target === event.currentTarget) requestClose();
         }}
+
         onClose={() => {
           setSelectedTeacher(null);
           setClosing(false);
