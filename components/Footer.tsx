@@ -28,7 +28,7 @@ const apps = [
   { icon: Smartphone, small: "Download on the", store: "App Store", href: "" },
 ];
 
-export default function Footer() {
+export default function Footer(){
   const { email, hours, mapQuery } = site.contact;
   const phone = site.contact.phone || "9520801444";
   const address = site.contact.address || "Village Tah, New Khatima By Pass, Pilibhit (U.P.)";

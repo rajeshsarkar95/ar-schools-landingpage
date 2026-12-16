@@ -17,18 +17,19 @@ export const site = {
   },
 
   gallery: [
-    { title: "Classroom Activities", image: "/images/g-classroom.svg", alt: "Illustration of classroom activities" },
-    { title: "Sports Events", image: "/images/g-sports.svg", alt: "Illustration of sports events" },
-    { title: "Cultural Celebrations", image: "/images/g-culture.svg", alt: "Illustration of cultural celebrations" },
-    { title: "Annual Functions", image: "/images/g-annual.svg", alt: "Illustration of annual functions" },
-    { title: "Student Achievements", image: "/images/g-achieve-wide.svg", alt: "Illustration of student achievements" },
+    { title: "School Assembly", image: "/images/school/hero-assembly.jpg", alt: "Students gathered for assembly at A.R. Public School" },
+    { title: "Classroom Activity", image: "/images/school/classroom-activity.jpg", alt: "Students taking part in a classroom activity" },
+    { title: "Children's Day", image: "/images/school/childrens-day.jpg", alt: "Students celebrating Children's Day at school" },
+    { title: "Young Students", image: "/images/school/young-students.jpg", alt: "Young students learning together" },
+    { title: "School Assembly", image: "/images/school/assembly-closeup.jpg", alt: "Students gathered during a school assembly" },
+    { title: "Senior Students", image: "/images/school/senior-students.jpg", alt: "Senior students and teachers gathered at school" },
   ],
 
   contact: {
     phone: "+91 98378 45842",
     whatsapp: "",  // digits with country code, e.g. "91XXXXXXXXXX"
     email: "",
-    address: "",   // full postal address; also drives the Google map
+    address: "Village & Post: Bhikaripur, Block & Tahsil: Amaira, District: Pilibhit, Uttar Pradesh - 262001", // full postal address; also drives the Google map
     hours: "",
     mapQuery: "",  // optional: exact Google Maps search text
   },

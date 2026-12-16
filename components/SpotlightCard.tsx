@@ -3,18 +3,17 @@
 import type { PointerEvent, ReactNode } from "react";
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 
-export default function SpotlightCard({ children }: { children: ReactNode }) {
+export default function SpotlightCard({ children }:{ children: ReactNode }){
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const background = useMotionTemplate`radial-gradient(280px circle at ${x}px ${y}px, rgba(198,166,107,0.14), transparent 78%)`;
 
-  function trackPointer(event: PointerEvent<HTMLDivElement>) {
+  function trackPointer(event: PointerEvent<HTMLDivElement>){
     if (event.pointerType === "touch") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     x.set(event.clientX - bounds.left);
     y.set(event.clientY - bounds.top);
   }
-
   return (
     <div
       onPointerMove={trackPointer}

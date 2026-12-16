@@ -256,7 +256,7 @@ export function Gallery(){
         </Header>
 
         {site.gallery.length > 0 ? (
-          <GalleryGrid items={site.gallery} note="Artwork stands in for now. Photographs from school events will appear here." />
+          <GalleryGrid items={site.gallery} />
         ) : (
           <p className="mt-10 border-y border-[#102747]/15 py-8 text-center">Photographs from school life will appear here.</p>
         )}

@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, BookOpen, GraduationCap, UserRound, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, BookOpen, GraduationCap, Mail, UserRound, X } from "lucide-react";
 import { teachers, type TeacherProfile } from "@/lib/teachers";
 import { Reveal } from "../Motion";
+import styles from "./teachers.module.css";
 
 const easing = [0.22, 1, 0.36, 1] as const;
 const cardSizes = "(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw";
@@ -13,10 +14,78 @@ const cardSizes = "(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw";
 export default function Teachers() {
   const [selectedTeacher, setSelectedTeacher] = useState<TeacherProfile | null>(null);
   const [closing, setClosing] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
+  const carouselRef = useRef<HTMLUListElement>(null);
+  const scrollAnimationRef = useRef<ReturnType<typeof animate> | null>(null);
+  const scrollDirection = useRef<1 | -1>(1);
   const reducedMotion = useReducedMotion();
   const modalDuration = reducedMotion ? 0 : 0.28;
+
+  useEffect(() => {
+    if (reducedMotion || hasFocus) return;
+
+    const timer = window.setInterval(() => {
+      const carousel = carouselRef.current;
+      const firstCard = carousel?.querySelector("li");
+      if (!carousel || !firstCard) return;
+
+      const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+      if (maxScroll <= 0) return;
+      if (carousel.scrollLeft >= maxScroll - 1) scrollDirection.current = -1;
+      else if (carousel.scrollLeft <= 8) scrollDirection.current = 1;
+
+      const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
+      const target = Math.max(
+        0,
+        Math.min(maxScroll, carousel.scrollLeft + scrollDirection.current * (firstCard.getBoundingClientRect().width + gap)),
+      );
+      scrollAnimationRef.current?.stop();
+      scrollAnimationRef.current = animate(carousel.scrollLeft, target, {
+        duration: 0.2,
+        ease: easing,
+        onUpdate: (value) => {
+          carousel.scrollLeft = value;
+        },
+      });
+    }, 3000);
+
+    return () => {
+      window.clearInterval(timer);
+      scrollAnimationRef.current?.stop();
+    };
+  }, [hasFocus, reducedMotion]);
+
+  function scrollToTeacher(index: number) {
+    const carousel = carouselRef.current;
+    const card = carousel?.children.item(index);
+    if (!carousel || !(card instanceof HTMLElement)) return;
+    scrollDirection.current = index >= activeIndex ? 1 : -1;
+    scrollAnimationRef.current?.stop();
+    const target = card.offsetLeft - carousel.offsetLeft;
+    if (reducedMotion) {
+      carousel.scrollLeft = target;
+      return;
+    }
+    scrollAnimationRef.current = animate(carousel.scrollLeft, target, {
+      duration: 0.2,
+      ease: easing,
+      onUpdate: (value) => {
+        carousel.scrollLeft = value;
+      },
+    });
+  }
+
+  function updateActiveTeacher() {
+    const carousel = carouselRef.current;
+    const firstCard = carousel?.querySelector("li");
+    if (!carousel || !firstCard) return;
+    const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    setActiveIndex(Math.min(teachers.length - 1, Math.max(0, Math.round(carousel.scrollLeft / step))));
+  }
 
   function openProfile(teacher: TeacherProfile, opener: HTMLButtonElement) {
     openerRef.current = opener;
@@ -62,9 +131,20 @@ export default function Teachers() {
             </p>
           </Reveal>
 
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6 xl:grid-cols-4">
+          <ul
+            ref={carouselRef}
+            aria-label="Faculty portraits"
+            className={`${styles.carousel} mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A5F28] motion-reduce:scroll-auto lg:mt-14`}
+            onScroll={updateActiveTeacher}
+            onFocus={() => setHasFocus(true)}
+            onBlur={(event) => {
+              if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) {
+                setHasFocus(false);
+              }
+            }}
+          >
             {teachers.map((teacher, index) => (
-              <li key={teacher.id} className="min-w-0">
+              <li key={teacher.id} className="w-[min(84vw,22rem)] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] xl:w-[calc((100%-3.75rem)/4)]">
                 <Reveal delay={index * 0.07} className="h-full">
                   <TeacherCard
                     teacher={teacher}
@@ -76,9 +156,34 @@ export default function Teachers() {
             ))}
           </ul>
 
+          <div
+            className="mt-5 flex justify-center"
+            onFocus={() => setHasFocus(true)}
+            onBlur={(event) => {
+              if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) {
+                setHasFocus(false);
+              }
+            }}
+          >
+            <div className="flex items-center justify-center gap-2" role="group" aria-label="Choose a faculty profile">
+              {teachers.map((teacher, index) => (
+                <button
+                  key={teacher.id}
+                  type="button"
+                  onClick={() => scrollToTeacher(index)}
+                  aria-label={`Show ${teacher.name || `faculty profile ${index + 1}`}`}
+                  aria-current={activeIndex === index ? "true" : undefined}
+                  className={`h-2.5 rounded-full transition-[width,background-color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A5F28] motion-reduce:transition-none ${
+                    activeIndex === index ? "w-7 bg-[#102747]" : "w-2.5 bg-[#C6A66B]/55 hover:bg-[#C6A66B]"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#102747]/10 pt-5 text-center sm:flex-row sm:text-left">
             <p className="text-xs leading-relaxed text-[#102747]/60">
-              Verified names and professional details will be published when confirmed.
+              Additional faculty names and professional details will be published when confirmed.
             </p>
             <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A5F28]">
               <span aria-hidden className="h-px w-7 bg-[#C6A66B]" />
@@ -159,32 +264,45 @@ export default function Teachers() {
                     {selectedTeacher.designation || "Professional designation not provided"}
                   </p>
 
-                  <dl className="mt-7 space-y-5 border-y border-[#102747]/15 py-6">
-                    <ProfileDetail
-                      icon={GraduationCap}
-                      label="Qualification"
-                      value={selectedTeacher.qualification}
-                    />
-                    <ProfileDetail
-                      icon={BookOpen}
-                      label="Teaching subject / specialization"
-                      value={selectedTeacher.specialization}
-                    />
-                    <ProfileDetail
-                      icon={UserRound}
-                      label="Teaching experience"
-                      value={selectedTeacher.experience}
-                    />
-                  </dl>
+                  {(selectedTeacher.qualification || selectedTeacher.specialization || selectedTeacher.experience) && (
+                    <dl className="mt-7 space-y-5 border-y border-[#102747]/15 py-6">
+                      {selectedTeacher.qualification && (
+                        <ProfileDetail icon={GraduationCap} label="Qualification" value={selectedTeacher.qualification} />
+                      )}
+                      {selectedTeacher.specialization && (
+                        <ProfileDetail icon={BookOpen} label="Teaching subject / specialization" value={selectedTeacher.specialization} />
+                      )}
+                      {selectedTeacher.experience && (
+                        <ProfileDetail icon={UserRound} label="Teaching experience" value={selectedTeacher.experience} />
+                      )}
+                    </dl>
+                  )}
 
-                  <div className="mt-6">
-                    <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7A5F28]">
-                      About
-                    </h4>
-                    <p className="mt-2 text-[14px] leading-[1.8] text-[#102747]/75">
-                      {selectedTeacher.description || "A professional introduction has not been provided yet."}
-                    </p>
-                  </div>
+                  {selectedTeacher.description && (
+                    <div className="mt-6">
+                      <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7A5F28]">
+                        About
+                      </h4>
+                      <p className="mt-2 text-[14px] leading-[1.8] text-[#102747]/75">
+                        {selectedTeacher.description}
+                      </p>
+                    </div>
+                  )}
+
+                  <a
+                    href="#contact"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      requestClose();
+                      window.setTimeout(() => {
+                        window.location.hash = "contact";
+                      }, (modalDuration + 0.05) * 1000);
+                    }}
+                    className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 border border-[#102747] bg-[#102747] px-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[#C6A66B] hover:bg-[#0B1D36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A5F28] motion-reduce:transition-none"
+                  >
+                    <Mail aria-hidden className="h-4 w-4 text-[#E2CB9B]" />
+                    Contact the school
+                  </a>
                 </div>
               </motion.article>
             </motion.div>
@@ -209,7 +327,7 @@ function TeacherCard({
       <button
         type="button"
         onClick={(event) => onOpen(event.currentTarget)}
-        aria-label={`View teacher portrait ${index + 1}; profile details pending confirmation`}
+        aria-label={teacher.name ? `View ${teacher.name}'s faculty profile` : `View teacher portrait ${index + 1}; profile details pending confirmation`}
         aria-haspopup="dialog"
         className="flex h-full w-full flex-col text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#8A6D32]"
       >
@@ -217,7 +335,7 @@ function TeacherCard({
           <TeacherPhoto
             teacher={teacher}
             sizes={cardSizes}
-            className="object-contain transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
+            className="transform-gpu will-change-transform object-contain transition-transform duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
           />
           <span aria-hidden className="pointer-events-none absolute inset-3 border border-white/0 transition-colors duration-500 group-hover:border-white/70 motion-reduce:transition-none" />
           <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-navy/88 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm backdrop-blur-sm">
