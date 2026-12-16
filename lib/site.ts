@@ -12,8 +12,8 @@ export const site = {
   // and in stages/facilities below. Remove "Illustration" wording once they are photos.
   images: {
     hero: { src: "/images/school-building.jpg", alt: "A.R. Public School building" },
-    about: { src: "/images/classroom.svg", alt: "Illustration of a teacher leading a classroom" },
-    aboutInset: { src: "/images/study.svg", alt: "Illustration of an open book" },
+    about: { src: "/images/school/classroom-activity.jpg", alt: "Students taking part in a classroom activity" },
+    aboutInset: { src: "/images/school/childrens-day.jpg", alt: "Students celebrating Children's Day at school" },
   },
 
   gallery: [

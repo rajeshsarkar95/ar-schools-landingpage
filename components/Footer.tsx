@@ -2,7 +2,6 @@ import { Clock, Mail, MapPin, Phone, Play, Smartphone } from "lucide-react";
 import { site } from "@/lib/site";
 import Brand from "./Brand";
 
-// Fill in the empty hrefs. A link with no href shows as plain text.
 const usefulLinks = [
   [
     { label: "About Us", href: "#about" },
@@ -19,10 +18,8 @@ const usefulLinks = [
     { label: "Enquire Now", href: "#contact" },
   ],
 ];
-
 const schoolCode = "DPSPBT";
 
-// Paste the store listing URLs here.
 const apps = [
   { icon: Play, small: "Get it on", store: "Google Play", href: "" },
   { icon: Smartphone, small: "Download on the", store: "App Store", href: "" },
