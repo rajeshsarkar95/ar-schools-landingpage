@@ -11,7 +11,7 @@ const items = [
 
 export default function TrustStrip() {
   return (
-    <div className={`relative border-t border-[#C6A66B]/35 bg-[#0B1D36]/80 backdrop-blur-md ${styles.rise}`} style={{ animationDelay: "0.4s" }}>
+    <div className={`relative border-t border-[#C6A66B]/35 bg-deep/80 backdrop-blur-md ${styles.rise}`} style={{ animationDelay: "0.4s" }}>
       <ul aria-label="What we stand for" className="mx-auto grid max-w-[120rem] grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
         {items.map(({ label, Icon }) => (
           <li

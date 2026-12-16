@@ -14,7 +14,7 @@ export default function MegaMenu({ id, group, onNavigate }: Props) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6, transition: { duration: 0.15 } }}
       transition={{ duration: 0.35, ease }}
-      className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-t border-[#C6A66B]/40 bg-white text-[#102747] shadow-[0_32px_48px_-28px_rgba(16,39,71,0.35)]"
+      className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-t border-[#C6A66B]/40 bg-warm text-[#102747] shadow-[0_32px_48px_-28px_rgba(16,39,71,0.35)]"
     >
       <div className="mx-auto grid max-w-[120rem] grid-cols-[minmax(0,17rem)_1fr] gap-8 px-8 py-8">
         <div className="border-r border-[#102747]/10 pr-8">
@@ -43,7 +43,7 @@ export default function MegaMenu({ id, group, onNavigate }: Props) {
           ))}
         </ul>
       </div>
-      <div className="border-t border-[#102747]/10 bg-[#FAF8F3]">
+      <div className="border-t border-[#102747]/10 bg-mist">
         <div className="mx-auto flex max-w-[120rem] justify-between gap-4 px-8 py-2 text-[12px] tracking-[0.04em] text-[#102747]/70">
           <p>{school.tagline}</p>
           {otherLinks.length > 0 && (

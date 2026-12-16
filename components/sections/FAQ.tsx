@@ -152,7 +152,7 @@ export default function FAQ() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="scroll-mt-24 bg-white py-16 text-[#102747] sm:py-20 lg:py-24"
+      className="scroll-mt-24 bg-warm py-16 text-[#102747] sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[72rem] px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center">
@@ -175,7 +175,7 @@ export default function FAQ() {
         <FAQExplorer items={faqItems} />
 
         <Reveal delay={0.08}>
-          <div className="relative mt-14 overflow-hidden rounded-xl border border-[#C6A66B]/35 bg-[#102747] px-6 py-8 text-white sm:px-9 sm:py-9">
+          <div className="relative mt-14 overflow-hidden rounded-xl border border-[#C6A66B]/35 bg-navy px-6 py-8 text-white sm:px-9 sm:py-9">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_90%_0%,rgba(198,166,107,0.2),transparent_48%)]"

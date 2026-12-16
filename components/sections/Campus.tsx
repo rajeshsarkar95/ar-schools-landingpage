@@ -52,7 +52,7 @@ export function Academics() {
   const stepped = count > 1 && count <= 4;
 
   return (
-    <section id="academics" aria-labelledby="academics-title" className="overflow-hidden bg-[#FAF8F3]">
+    <section id="academics" aria-labelledby="academics-title" className="overflow-hidden bg-warm">
       <div className="wrap py-16 sm:py-20 lg:py-24">
         <Header id="academics-title" eyebrow="Our Academic Journey" title="Academic Excellence, One Stage at a Time.">
           <p>Every stage of learning prepares the ground for the next, developing knowledge, confidence, curiosity and essential life skills.</p>
@@ -64,7 +64,7 @@ export function Academics() {
             {stages.map((s, i) => (
               <li key={s.name} className={`min-w-0 ${stageWidth[columns]} ${stepped && i % 2 ? "lg:translate-y-12" : ""}`}>
                 <Reveal delay={i * 0.08} className="h-full">
-                  <article className="group relative grid h-full min-w-0 overflow-hidden bg-[#0B1D36] text-white shadow-[0_24px_50px_-34px_rgba(16,39,71,0.8)]">
+                  <article className="group relative grid h-full min-w-0 overflow-hidden bg-deep text-white shadow-[0_24px_50px_-34px_rgba(16,39,71,0.8)]">
                     <div aria-hidden className="aspect-[4/5] [grid-area:1/1]" />
                     <Image src={s.image} alt={s.alt} fill sizes={stageSizes[columns]} className={`object-cover object-[50%_38%] ${zoom}`} />
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#081A30] from-25% via-[#102747]/90 via-55% to-transparent" />
@@ -117,7 +117,7 @@ export function Academics() {
         </div>
       </div>
 
-      <div className="bg-[#0B1D36] text-white">
+      <div className="bg-deep text-white">
         <div className="wrap grid gap-10 py-16 lg:grid-cols-[.7fr_1.3fr] lg:gap-16 lg:py-24">
           <Reveal>
             <GoldLine className="w-14" />
@@ -191,7 +191,7 @@ export function Facilities() {
   const total = facilities.length;
 
   return (
-    <section id="facilities" aria-labelledby="facilities-title" className="bg-[#EDF1F7] py-16 sm:py-20 lg:py-24">
+    <section id="facilities" aria-labelledby="facilities-title" className="bg-mist py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <Header id="facilities-title" eyebrow="A Place to Grow" title="Spaces to Learn, Create and Discover.">
           <p>Surroundings shape how children learn. Good spaces invite them to read quietly, test an idea, move freely and work side by side.</p>
@@ -268,11 +268,11 @@ export function Gallery(){
             <p className="mt-4 max-w-2xl leading-[1.8] text-[#102747]/80">Share what you notice at home, ask how your child is settling, and raise concerns early. Visit the school office to see whether it is the right fit for your family.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a href="#contact" className={`${action} bg-[#102747] text-white hover:bg-[#0B1D36]`}>
+            <a href="#contact" className={`${action} bg-navy text-white hover:bg-deep`}>
               Contact the school
               <ArrowRight aria-hidden className="h-4 w-4 text-[#C6A66B] transition-transform group-hover:translate-x-1" />
             </a>
-            <a href="#admissions" className={`${action} border border-[#102747]/35 text-navy hover:bg-[#102747] hover:text-white`}>
+            <a href="#admissions" className={`${action} border border-[#102747]/35 text-navy hover:bg-navy hover:text-white`}>
               Admission enquiries
             </a>
           </div>

@@ -41,7 +41,7 @@ export default function Teachers() {
       <section
         id="teachers"
         aria-labelledby="teachers-title"
-        className="relative scroll-mt-24 overflow-hidden border-y border-[#C6A66B]/20 bg-[#FAF8F3] py-16 text-[#102747] sm:py-20 lg:py-24"
+        className="relative scroll-mt-24 overflow-hidden border-y border-[#C6A66B]/20 bg-white py-16 text-[#102747] sm:py-20 lg:py-24"
       >
         <div aria-hidden className="pointer-events-none absolute -right-28 top-20 h-72 w-72 rounded-full border border-[#C6A66B]/20" />
         <div aria-hidden className="pointer-events-none absolute -right-12 top-36 h-40 w-40 rounded-full border border-[#C6A66B]/25" />
@@ -126,9 +126,9 @@ export default function Teachers() {
                 exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.98, y: reducedMotion ? 0 : 8 }}
                 transition={{ duration: modalDuration, ease: easing }}
                 aria-labelledby="teacher-profile-name"
-                className="relative grid w-full max-w-4xl overflow-hidden rounded-xl border border-[#C6A66B]/40 bg-[#FAF8F3] shadow-[0_32px_90px_-28px_rgba(0,0,0,0.65)] sm:max-h-[min(88dvh,52rem)] sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                className="relative grid w-full max-w-4xl overflow-hidden rounded-xl border border-[#C6A66B]/40 bg-warm shadow-[0_32px_90px_-28px_rgba(0,0,0,0.65)] sm:max-h-[min(88dvh,52rem)] sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
               >
-                <div className="relative min-h-[16rem] bg-[#EDF1F7] sm:min-h-[30rem]">
+                <div className="relative min-h-[16rem] bg-mist sm:min-h-[30rem]">
                   <TeacherPhoto
                     teacher={selectedTeacher}
                     sizes="(min-width: 640px) 40vw, 100vw"
@@ -142,7 +142,7 @@ export default function Teachers() {
                     autoFocus
                     onClick={requestClose}
                     aria-label="Close teacher profile"
-                    className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-[#102747]/15 bg-white text-[#102747] transition-colors hover:border-[#C6A66B] hover:bg-[#FAF8F3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A5F28] motion-reduce:transition-none"
+                    className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-[#102747]/15 bg-white text-[#102747] transition-colors hover:border-[#C6A66B] hover:bg-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A5F28] motion-reduce:transition-none"
                   >
                     <X aria-hidden strokeWidth={1.5} className="h-5 w-5" />
                   </button>
@@ -218,7 +218,7 @@ function TeacherCard({
             className="object-contain transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
           />
           <span aria-hidden className="pointer-events-none absolute inset-3 border border-white/0 transition-colors duration-500 group-hover:border-white/70 motion-reduce:transition-none" />
-          <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-[#102747]/88 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm backdrop-blur-sm">
+          <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-navy/88 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm backdrop-blur-sm">
             Faculty · {String(index + 1).padStart(2, "0")}
           </span>
         </div>
@@ -257,7 +257,7 @@ function TeacherPhoto({
 
   if (failed) {
     return (
-      <span className="absolute inset-0 grid place-items-center bg-[#EDF1F7] text-[#102747]/55">
+      <span className="absolute inset-0 grid place-items-center bg-mist text-[#102747]/55">
         <span className="flex flex-col items-center gap-2">
           <UserRound aria-hidden className="h-10 w-10" strokeWidth={1} />
           <span className="text-xs">Portrait unavailable</span>

@@ -126,8 +126,8 @@ export default function SchoolHeader() {
           <div
             className={`border-b transition-[background-color,border-color,box-shadow] duration-500 ${
               solid
-                ? "border-[#C6A66B]/30 bg-[#102747]/95 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl"
-                : "border-white/10 bg-gradient-to-b from-[#102747]/90 to-[#102747]/55 backdrop-blur-sm"
+                ? "border-[#C6A66B]/30 bg-navy/95 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+                : "border-white/10 bg-gradient-to-b from-navy/90 to-navy/55 backdrop-blur-sm"
             }`}
           >
             <div className="mx-auto flex h-[4.5rem] max-w-[120rem] items-center justify-between gap-4 px-4 sm:px-6 xl:h-[5.5rem] xl:px-8 2xl:px-8">
@@ -176,7 +176,7 @@ export default function SchoolHeader() {
 
           {/* Keeps every menu destination in the server HTML for crawlers and no-JS visitors. */}
           <noscript>
-            <nav aria-label="All pages" className="flex flex-wrap gap-4 bg-[#102747] px-5 py-3 text-sm">
+            <nav aria-label="All pages" className="flex flex-wrap gap-4 bg-navy px-5 py-3 text-sm">
               {[...menu, ...otherLinks].map((l) => (
                 <a key={l.label} href={l.href}>{l.label}</a>
               ))}

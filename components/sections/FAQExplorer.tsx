@@ -90,7 +90,7 @@ export default function FAQExplorer({ items }: Props) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search questions"
-              className="h-12 w-full rounded-md border border-[#102747]/15 bg-[#FAF8F3] py-3 pl-11 pr-11 text-[14px] text-[#102747] placeholder:text-[#102747]/50 focus:border-[#8A6D32] focus:outline-none focus:ring-2 focus:ring-[#C6A66B]/35"
+              className="h-12 w-full rounded-md border border-[#102747]/15 bg-white py-3 pl-11 pr-11 text-[14px] text-[#102747] placeholder:text-[#102747]/50 focus:border-[#8A6D32] focus:outline-none focus:ring-2 focus:ring-[#C6A66B]/35"
             />
             {query && (
               <button
@@ -139,8 +139,8 @@ export default function FAQExplorer({ items }: Props) {
                 onClick={() => setCategory(itemCategory)}
                 className={`${filterButton} ${
                   selected
-                    ? "border-[#102747] bg-[#102747] text-white"
-                    : "border-[#102747]/15 bg-white text-[#102747]/75 hover:border-[#C6A66B] hover:bg-[#FAF8F3] hover:text-[#102747]"
+                    ? "border-navy bg-navy text-white"
+                    : "border-[#102747]/15 bg-white text-[#102747]/75 hover:border-[#C6A66B] hover:bg-mist hover:text-[#102747]"
                 }`}
               >
                 {itemCategory}
@@ -159,7 +159,7 @@ export default function FAQExplorer({ items }: Props) {
               <section key={group.name} aria-labelledby={`faq-category-${group.name.replace(/\W+/g, "-").toLowerCase()}`}>
                 <h3
                   id={`faq-category-${group.name.replace(/\W+/g, "-").toLowerCase()}`}
-                  className="border-b border-[#102747]/10 bg-[#FAF8F3]/60 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A5F28] sm:px-5"
+                  className="border-b border-[#102747]/10 bg-mist px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A5F28] sm:px-5"
                 >
                   {group.name}
                 </h3>
@@ -187,7 +187,7 @@ export default function FAQExplorer({ items }: Props) {
                               aria-hidden
                               className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
                                 isOpen
-                                  ? "border-[#C6A66B] bg-[#102747] text-[#E2CB9B]"
+                                  ? "border-[#C6A66B] bg-navy text-[#E2CB9B]"
                                   : "border-[#102747]/20 bg-white text-[#102747]/70 group-hover:border-[#C6A66B] group-hover:text-[#7A5F28]"
                               }`}
                             >
@@ -241,7 +241,7 @@ export default function FAQExplorer({ items }: Props) {
             ))}
           </div>
         ) : (
-          <div className="mt-8 border-y border-[#102747]/15 bg-[#FAF8F3] px-5 py-10 text-center">
+          <div className="mt-8 border-y border-[#102747]/15 bg-mist px-5 py-10 text-center">
             <p className="font-display text-2xl text-[#102747]">No matching questions</p>
             <p className="mt-2 text-sm leading-relaxed text-[#102747]/70">
               Try a different keyword or choose another category.

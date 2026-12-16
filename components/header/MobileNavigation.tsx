@@ -68,7 +68,7 @@ export default function MobileNavigation({ active, onClose }: Props) {
         aria-label="Site menu"
         variants={{ closed: { x: "100%" }, open: { x: 0 } }}
         transition={{ duration: 0.5, ease }}
-        className="absolute inset-y-0 right-0 flex w-full max-w-[26rem] flex-col bg-[#102747] text-white shadow-2xl"
+        className="absolute inset-y-0 right-0 flex w-full max-w-[26rem] flex-col bg-navy text-white shadow-2xl"
       >
         <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-[#C6A66B]/30 px-5">
           <p className="text-[11px] tracking-[0.03em] text-[#E2CB9B] min-[360px]:text-[12px]">{school.tagline}</p>

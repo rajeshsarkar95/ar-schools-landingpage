@@ -157,7 +157,7 @@ export function GalleryGrid({ items, note }: { items: readonly GalleryItem[]; no
                       onClick={(e) => open(n, e.currentTarget)}
                       aria-haspopup="dialog"
                       aria-label={`View image ${n + 1} of ${count}: ${p.caption ?? p.alt}`}
-                      className="group relative block h-full w-full cursor-zoom-in overflow-hidden bg-[#EDF1F7] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A5F28]"
+                      className="group relative block h-full w-full cursor-zoom-in overflow-hidden bg-mist text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A5F28]"
                     >
                       <Image
                         src={p.src}
@@ -169,7 +169,7 @@ export function GalleryGrid({ items, note }: { items: readonly GalleryItem[]; no
                       />
                       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#081A30]/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none" />
                       <span aria-hidden className="absolute inset-3 border border-[#E2CB9B]/0 transition-colors duration-500 group-hover:border-[#E2CB9B]/80 group-focus-visible:border-[#E2CB9B]/80 motion-reduce:transition-none" />
-                      <span aria-hidden className="absolute right-5 top-5 grid h-10 w-10 place-items-center bg-[#FAF8F3] text-[#102747] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+                      <span aria-hidden className="absolute right-5 top-5 grid h-10 w-10 place-items-center bg-warm text-[#102747] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
                         <Expand strokeWidth={1.25} className="h-4 w-4" />
                       </span>
                       {(p.caption || p.category) && (
@@ -199,7 +199,7 @@ export function GalleryGrid({ items, note }: { items: readonly GalleryItem[]; no
           if (e.key === "ArrowLeft") step(-1);
           if (e.key === "ArrowRight") step(1);
         }}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-[#081A30] p-0 text-white opacity-0 transition-[opacity,overlay,display] transition-discrete duration-300 open:opacity-100 starting:open:opacity-0 motion-reduce:transition-none"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-deep p-0 text-white opacity-0 transition-[opacity,overlay,display] transition-discrete duration-300 open:opacity-100 starting:open:opacity-0 motion-reduce:transition-none"
       >
         <div className="flex h-full flex-col">
           <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-5">

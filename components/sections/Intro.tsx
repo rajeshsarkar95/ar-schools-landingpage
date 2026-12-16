@@ -51,17 +51,17 @@ export function About() {
   const zoom = `object-cover transition-transform duration-[1200ms] ${easing} group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none`;
 
   return (
-    <section id="about" aria-labelledby="about-title" className={`${type} scroll-mt-20 overflow-hidden bg-[#FAF8F3] py-16 text-[#102747] sm:py-20 lg:py-28`}>
+    <section id="about" aria-labelledby="about-title" className={`${type} scroll-mt-20 overflow-hidden bg-warm py-16 text-[#102747] sm:py-20 lg:py-28`}>
       <div className={`${container} grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 xl:gap-20`}>
         <Reveal className="relative mx-auto w-full max-w-xl pb-14 pr-8 sm:pb-20 sm:pr-20 lg:pr-12 xl:pr-20">
           <div aria-hidden className="absolute -top-3 bottom-8 -left-2 right-12 rounded-t-full border border-[#C6A66B]/60 sm:-top-5 sm:-left-5 sm:bottom-14 sm:right-28 lg:right-20 xl:right-28" />
-          <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full bg-[#EDF1F7] shadow-[0_40px_70px_-45px_rgba(16,39,71,0.5)]">
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full bg-mist shadow-[0_40px_70px_-45px_rgba(16,39,71,0.5)]">
             <Settle>
               <Image src={site.images.about.src} alt={site.images.about.alt} fill sizes="(min-width: 1024px) 40vw, (min-width: 640px) 31rem, 85vw" className={zoom} />
             </Settle>
           </div>
-          <div className="group absolute bottom-0 right-0 aspect-[5/4] w-[52%] border-[6px] border-[#FAF8F3] bg-[#FAF8F3] shadow-[0_30px_50px_-25px_rgba(16,39,71,0.5)] sm:border-[10px]">
-            <div className="relative h-full overflow-hidden bg-[#EDF1F7]">
+          <div className="group absolute bottom-0 right-0 aspect-[5/4] w-[52%] border-[6px] border-warm bg-warm shadow-[0_30px_50px_-25px_rgba(16,39,71,0.5)] sm:border-[10px]">
+            <div className="relative h-full overflow-hidden bg-mist">
               <Settle>
                 <Image src={site.images.aboutInset.src} alt={site.images.aboutInset.alt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 17rem, 45vw" className={zoom} />
               </Settle>
@@ -113,7 +113,7 @@ export function About() {
           {/* Native disclosure: works from the keyboard and without JavaScript. The height transition applies only where the browser supports it. */}
           <Reveal delay={0.1}>
             <details className="group mt-10 [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-clip [&::details-content]:opacity-0 [&::details-content]:[transition:height_.5s_ease,opacity_.5s_ease,content-visibility_.5s_allow-discrete] motion-reduce:[&::details-content]:[transition:none] [&[open]::details-content]:h-auto [&[open]::details-content]:opacity-100">
-              <summary className="group/button inline-flex min-h-14 cursor-pointer list-none items-center gap-5 bg-[#102747] py-2 pl-7 pr-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-[#0B1D36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A6D32] [&::-webkit-details-marker]:hidden">
+              <summary className="group/button inline-flex min-h-14 cursor-pointer list-none items-center gap-5 bg-navy py-2 pl-7 pr-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A6D32] [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">Discover Our Story</span>
                 <span className="hidden group-open:inline">Close Our Story</span>
                 <span aria-hidden className="grid h-10 w-10 place-items-center border border-[#C6A66B]/60 text-[#C6A66B] transition-colors duration-300 group-hover/button:bg-[#C6A66B] group-hover/button:text-[#102747] group-focus-visible/button:bg-[#C6A66B] group-focus-visible/button:text-[#102747]">
@@ -121,7 +121,7 @@ export function About() {
                 </span>
               </summary>
               <div className="pt-4">
-                <div className="space-y-5 border-l-2 border-[#C6A66B] bg-[#EDF1F7] p-6 sm:p-8">
+                <div className="space-y-5 border-l-2 border-[#C6A66B] bg-mist p-6 sm:p-8">
                   <p className={`${serif} text-pretty text-[1.4rem] leading-[1.5]`}>A school day here is meant to balance study with activity: lessons that build strong basics, time to create and play, and routines that teach responsibility.</p>
                   <p className="text-pretty leading-[1.85] text-[#102747]/80">We see parents as partners. Visit us, meet the teachers and ask how your child would be supported.</p>
                 </div>
@@ -143,7 +143,7 @@ const reasons: readonly { icon: LucideIcon; title: string; text: string }[] = [
 
 export function Why() {
   return (
-    <section aria-labelledby="why-title" className={`${type} bg-[#0B1D36] py-16 text-white sm:py-20 lg:py-28`}>
+    <section aria-labelledby="why-title" className={`${type} bg-deep py-16 text-white sm:py-20 lg:py-28`}>
       <div className={`${container} grid gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-14 xl:gap-20`}>
         <div className="lg:sticky lg:top-32 lg:self-start">
           <GoldLine className="w-14" />

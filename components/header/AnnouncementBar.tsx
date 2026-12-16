@@ -6,7 +6,7 @@ export default function AnnouncementBar() {
   const link = "inline-flex h-10 items-center gap-2 text-white/75 transition-colors hover:text-white";
 
   return (
-    <div className="h-10 border-b border-[#C6A66B]/25 bg-[#0B1D36] text-[12px] tracking-[0.04em]">
+    <div className="h-10 border-b border-[#C6A66B]/25 bg-deep text-[12px] tracking-[0.04em]">
       <div className="mx-auto flex h-10 max-w-[120rem] items-center justify-center gap-6 px-4 sm:px-6 lg:justify-between lg:px-8">
         <a href={admissions} className="group inline-flex h-10 items-center gap-3 whitespace-nowrap">
           <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-[#C6A66B]" />

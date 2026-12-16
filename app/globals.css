@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #102a43;
+  --color-navy: #102747;
+  --color-deep: #0b1d36;
   --color-royal: #214f91;
-  --color-warm: #fafaf7;
-  --color-gold: #d6ad60;
-  --color-ink: #172b4d;
+  --color-warm: #faf8f3;
+  --color-mist: #edf1f7;
+  --color-gold: #c6a66b;
+  --color-gold-light: #e2cb9b;
+  --color-ink: #102747;
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Manrope Variable", system-ui, sans-serif;
 }
